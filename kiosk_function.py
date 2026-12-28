@@ -39,6 +39,9 @@ def find_menu(choice, count = 0):
 
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
+def add_to_cart():
+    cart.append({"name": find_menu(choice)["name"], "price": find_menu(choice)["price"], "count": count})
+
 # TODO 4. calc_total : 장바구니의 합계를 구한다
 
 # TODO 5. print_receipt : 영수증을 출력한다
@@ -59,9 +62,9 @@ while True:
     if count < 1:
         print("수량은 1개 이상이어야 합니다.")
         continue
-    
-    cart.append({"name": find_menu(choice)["name"], "price": find_menu(choice)["price"], "count": count})
 
+    add_to_cart()
+    
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
 else:
