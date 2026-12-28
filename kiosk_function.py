@@ -24,11 +24,11 @@ def print_menu():
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
 
-def find_menu(choice):
+def find_menu(choice_menu_id):
 
     selected = None
     for menu in menus:
-        if menu["id"] == choice:
+        if menu["id"] == choice_menu_id:
             selected = menu
 
     if selected is None:
@@ -79,12 +79,12 @@ def calc_discount(total, discount_rate = 10):
 print_menu()
 
 while True:
-    choice = int(input("메뉴 번호: "))
-    if choice == 0:
+    choice_num = int(input("메뉴 번호: "))
+    if choice_num == 0:
         break
 
-    item = find_menu(choice)
-    if item == 0:
+    chosen_item = find_menu(choice_num)
+    if chosen_item == 0:
         continue
 
     count = int(input("수량: "))
@@ -92,7 +92,7 @@ while True:
         print("수량은 1개 이상이어야 합니다.")
         continue
 
-    add_to_cart(item ,count)
+    add_to_cart(chosen_item ,count)
     
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
