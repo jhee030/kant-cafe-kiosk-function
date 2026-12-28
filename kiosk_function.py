@@ -24,7 +24,7 @@ def print_menu():
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
 
-def find_menu(choice, count = 0):
+def find_menu(choice):
 
     selected = None
     for menu in menus:
@@ -39,8 +39,8 @@ def find_menu(choice, count = 0):
 
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
-def add_to_cart():
-    cart.append({"name": find_menu(choice)["name"], "price": find_menu(choice)["price"], "count": count})
+def add_to_cart(item, count):
+    cart.append({"name": item["name"], "price": item["price"], "count": count})
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
 
@@ -58,23 +58,22 @@ def print_receipt(cart):
         amount = item["price"] * item["count"]
         print(f"{item['name']} x {item['count']} = {amount}원")
 
-    print(f"합계: {calc_total(cart)}원")
+    total = calc_total(cart)
+    print(f"합계: {total}원")
 
-    final_total = calc_discount()
-
-    print(f"결제 금액: {final_total}원")
+    discount = calc_discount(total)
+    if discount == 0:
+        print(f"결제 금액: {total}원")
+    else:
+        print(f"할인: -{discount}원")
+        print(f"결제 금액: {total - discount}원")
 
 # TODO 6. calc_discount : 할인 금액 구하기, 기본 할인율 10%
 
-def calc_discount(discount_rate = 10):
-    final_total = calc_total(cart)
-    if calc_total(cart) >= 10000:
-        discount = calc_total(cart) * discount_rate // 100
-        final_total -= discount
-        print(f"할인: -{discount}원")
-        return final_total
-    else:
-        return final_total
+def calc_discount(total, discount_rate = 10):
+    if total >= 10000:
+        return total * discount_rate // 100
+    return 0
 
 # ===== 키오스크 시작 =====
 print_menu()
@@ -84,7 +83,8 @@ while True:
     if choice == 0:
         break
 
-    if find_menu(choice) == 0:
+    item = find_menu(choice)
+    if item == 0:
         continue
 
     count = int(input("수량: "))
@@ -92,7 +92,7 @@ while True:
         print("수량은 1개 이상이어야 합니다.")
         continue
 
-    add_to_cart()
+    add_to_cart(item ,count)
     
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
