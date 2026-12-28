@@ -24,28 +24,36 @@ def print_menu():
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
 
+def input_menu():
+    choice = int(input("메뉴 번호: "))
+    if choice == 0:
+        return 0
+    return choice
+
+def input_count():
+    count = int(input("수량: "))
+    if count < 1:
+        print("수량은 1개 이상이어야 합니다.")
+    return count
+
 def find_menu():
+
     while True:
-        choice = int(input("메뉴 번호: "))
-        if choice == 0:
-            break
+        choice = input_menu()
 
         selected = None
         for menu in menus:
             if menu["id"] == choice:
                 selected = menu
-                break
 
         if selected is None:
             print("없는 메뉴입니다. 다시 선택해주세요.")
             continue
 
-        count = int(input("수량: "))
-        if count < 1:
-            print("수량은 1개 이상이어야 합니다.")
-            continue
+        count = input_count()
 
-        cart.append({"name": selected["name"], "price": selected["price"], "count": count})
+        print(f"주문 내역: {selected["name"]} {count}개")
+        return selected, count
 
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
@@ -57,7 +65,8 @@ def find_menu():
 # ===== 키오스크 시작 =====
 print_menu()
 
-find_menu()
+selected, count = find_menu()
+cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
