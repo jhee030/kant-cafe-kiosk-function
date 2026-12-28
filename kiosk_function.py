@@ -58,14 +58,23 @@ def print_receipt(cart):
         amount = item["price"] * item["count"]
         print(f"{item['name']} x {item['count']} = {amount}원")
 
-    final_total = 0
-
     print(f"합계: {calc_total(cart)}원")
-    if calc_total(cart) >= 10000:
-        discount = calc_total(cart) * 10 // 100
-        final_total = calc_total(cart) - discount
-        print(f"할인: -{discount}원")
+
+    final_total = calc_discount()
+
     print(f"결제 금액: {final_total}원")
+
+# TODO 6. calc_discount : 할인 금액 구하기, 기본 할인율 10%
+
+def calc_discount(discount_rate = 10):
+    final_total = calc_total(cart)
+    if calc_total(cart) >= 10000:
+        discount = calc_total(cart) * discount_rate // 100
+        final_total -= discount
+        print(f"할인: -{discount}원")
+        return final_total
+    else:
+        return final_total
 
 # ===== 키오스크 시작 =====
 print_menu()
