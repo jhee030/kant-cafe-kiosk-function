@@ -52,6 +52,20 @@ def calc_total(cart):
 
 # TODO 5. print_receipt : 영수증을 출력한다
 
+def print_receipt(cart):
+    print("=== 영수증 ===")
+    for item in cart:
+        amount = item["price"] * item["count"]
+        print(f"{item['name']} x {item['count']} = {amount}원")
+
+    final_total = 0
+
+    print(f"합계: {calc_total(cart)}원")
+    if calc_total(cart) >= 10000:
+        discount = calc_total(cart) * 10 // 100
+        final_total = calc_total(cart) - discount
+        print(f"할인: -{discount}원")
+    print(f"결제 금액: {final_total}원")
 
 # ===== 키오스크 시작 =====
 print_menu()
@@ -74,16 +88,4 @@ while True:
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
 else:
-    print("=== 영수증 ===")
-    for item in cart:
-        amount = item["price"] * item["count"]
-        print(f"{item['name']} x {item['count']} = {amount}원")
-
-    final_total = 0
-
-    print(f"합계: {calc_total(cart)}원")
-    if calc_total(cart) >= 10000:
-        discount = calc_total(cart) * 10 // 100
-        final_total = calc_total(cart) - discount
-        print(f"할인: -{discount}원")
-    print(f"결제 금액: {final_total}원")
+    print_receipt(cart)
